@@ -1,0 +1,48 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function partner() {
+      return request.auth != null && request.auth.token.email in [
+        'partner1@example.com',
+        'partner2@example.com'
+      ];
+    }
+    function me() {
+      return request.auth.token.email;
+    }
+    function data(col) {
+      return col in ['entries', 'projects', 'suppliers', 'settings', 'profits'];
+    }
+    function logged(col, id) {
+      let d = request.resource.data;
+      let l = getAfter(/databases/$(database)/documents/log/$(col + '_' + id + '_' + string(d.v))).data;
+      return d.by == me() && l.by == me() && l.at == request.time && l.after == d;
+    }
+    match /{col}/{id} {
+      allow read: if partner() && data(col);
+      allow create: if partner() && data(col)
+        && request.resource.data.v == 1
+        && request.resource.data.cr == me()
+        && logged(col, id);
+      allow update: if partner() && data(col)
+        && request.resource.data.v == resource.data.get('v', 0) + 1
+        && request.resource.data.get('cr', '') == resource.data.get('cr', '')
+        && logged(col, id);
+      allow delete: if false;
+    }
+    match /log/{lid} {
+      function target() {
+        return /databases/$(database)/documents/$(request.resource.data.c)/$(request.resource.data.id);
+      }
+      allow read: if partner();
+      allow create: if partner()
+        && data(request.resource.data.c)
+        && request.resource.data.by == me()
+        && request.resource.data.at == request.time
+        && lid == request.resource.data.c + '_' + request.resource.data.id + '_' + string(request.resource.data.after.v)
+        && getAfter(target()).data == request.resource.data.after
+        && (exists(target()) ? get(target()).data == request.resource.data.before : request.resource.data.before == null);
+      allow update, delete: if false;
+    }
+  }
+}
