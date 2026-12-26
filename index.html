@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>حسابات المكتب</title>
+<title>حسابات مكتب اعمار</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
 <style>
@@ -68,9 +68,9 @@ dialog::backdrop{background:#000a}dialog form,.st{display:grid;gap:14px}
 #net{position:sticky;top:0;z-index:8;background:#8f1d0a;color:#fff;padding:10px 16px;text-align:center}
 </style></head><body>
 <p id="net" role="status" hidden></p>
-<div id="lg" hidden><div><h1>حسابات المكتب</h1><form id="lf" novalidate><label>الإيميل<input id="l-em" type="email" dir="ltr" autocomplete="username"></label><label>كلمة السر<input id="l-pw" type="password" dir="ltr" autocomplete="current-password"></label><button class="pri" id="l-ok">دخول</button><button type="button" id="l-fg">نسيت كلمة السر</button></form><p id="lg-m" class="bad" role="alert"></p></div></div>
+<div id="lg" hidden><div><h1>حسابات مكتب اعمار</h1><form id="lf" novalidate><label>الإيميل<input id="l-em" type="email" dir="ltr" autocomplete="username"></label><label>كلمة السر<input id="l-pw" type="password" dir="ltr" autocomplete="current-password"></label><button class="pri" id="l-ok">دخول</button><button type="button" id="l-fg">نسيت كلمة السر</button></form><p id="lg-m" class="bad" role="alert"></p></div></div>
 <div id="app" hidden>
-<header><div class="w"><div class="top"><h1 id="oname">حسابات المكتب</h1><div class="row"><button class="pri" id="add" disabled>إضافة حركة</button><button id="out" hidden style="background:none;border-color:#17150f">خروج</button></div></div>
+<header><div class="w"><div class="top"><h1 id="oname">حسابات مكتب اعمار</h1><div class="row"><button class="pri" id="add" disabled>إضافة حركة</button><button id="out" hidden style="background:none;border-color:#17150f">خروج</button></div></div>
 <div class="kp" id="kp"></div>
 <nav id="nav"><a href="#projects">المشاريع</a><a href="#ledger">السجل</a><a href="#suppliers">المحلات</a><a href="#partners">الشركاء</a><a href="#report">التقرير</a><a href="#office">الإعدادات</a></nav></div></header>
 <main class="w"><p id="msg" role="status">جاري تحميل الحسابات…</p>
@@ -92,7 +92,7 @@ dialog::backdrop{background:#000a}dialog form,.st{display:grid;gap:14px}
 <dialog id="de" aria-labelledby="de-t"><form id="fe" novalidate><h2 id="de-t">إضافة حركة</h2>
 <fieldset class="sg" id="e-types" aria-label="نوع الحركة"><label><input type="radio" name="t" value="exp" checked><span>مصروف</span></label><label><input type="radio" name="t" value="rec"><span>تسديد من صاحب مشروع</span></label><label><input type="radio" name="t" value="sup"><span>تسديد دين لمحل</span></label><label><input type="radio" name="t" value="cap"><span>شريك يحط بالصندوق</span></label><label><input type="radio" name="t" value="draw"><span>شريك يسحب من الصندوق</span></label></fieldset>
 <div class="am"><label>المبلغ (د.ع)<input id="e-amt" class="mon" inputmode="numeric" autocomplete="off"></label><button type="button" id="e-k" title="يضيف ثلاث أصفار">ألف (000)</button></div>
-<div class="pr"><label id="l-where"><span>على</span><select id="e-where"></select></label><label id="l-cat">نوع المصروف<select id="e-cat"></select></label><label id="l-sup">المحل<select id="e-sup"></select></label><label id="l-supn">اسم المحل الجديد<input id="e-supn" maxlength="60"></label><label id="l-who"><span id="e-wl">منو دفع؟</span><select id="e-who"></select></label><label>التاريخ<input id="e-date" type="date"></label></div>
+<div class="pr"><label id="l-where"><span>على</span><select id="e-where"></select></label><label id="l-pn" hidden>اسم المشروع الجديد<input id="e-pn" maxlength="80" autocomplete="off"></label><label id="l-cat">نوع المصروف<select id="e-cat"></select></label><label id="l-sup">المحل<select id="e-sup"></select></label><label id="l-supn">اسم المحل الجديد<input id="e-supn" maxlength="60"></label><label id="l-who"><span id="e-wl">منو دفع؟</span><select id="e-who"></select></label><label>التاريخ<input id="e-date" type="date"></label></div>
 <div class="sp" id="e-sp" hidden><div id="e-sps" class="sp" style="padding:0"></div><div class="row"><button type="button" id="e-eq">قسّم بالتساوي على الشركاء</button><span id="e-left" class="mut"></span></div></div>
 <label>ملاحظة<input id="e-note" maxlength="200" placeholder="مثلاً: ألواح وانفرتر"></label>
 <p id="e-err" class="bad" role="alert"></p>
@@ -1808,7 +1808,7 @@ const fmt=n=>Math.round(n).toLocaleString('en-US'),m=n=>`<bdi dir="ltr">${fmt(n)
 const today=()=>{const d=new Date;return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,0)+'-'+String(d.getDate()).padStart(2,0)};
 const mint=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const MN='كانون الثاني,شباط,آذار,نيسان,أيار,حزيران,تموز,آب,أيلول,تشرين الأول,تشرين الثاني,كانون الأول'.split(','),mname=k=>MN[+k.slice(5)-1]+' '+k.slice(0,4);
-const CP=['مواد','أجور عمل','نقل','عِدد وأدوات','أخرى'],CO=['نثرية','إيجار','كهرباء','إعلانات وترويج','رواتب','أخرى'];
+const CP=['مواد','أجور عمل','نقل','عِدد وأدوات','أخرى'],CO=['نثرية','مواد ومشتريات','إيجار','كهرباء','إعلانات وترويج','رواتب','أخرى'];
 const TN={exp:'مصروف',rec:'تسديد',sup:'تسديد لمحل',cap:'إيداع شريك',draw:'سحب شريك'};
 let db=null,dl=null,E=[],P=[],U=[],S={name:'',opening:0,partners:[1,2,3,4,5].map(i=>({id:'p'+i,name:'الشريك '+i,share:20}))};
 const got={e:0,p:0,s:0,u:0};let ready=false,failed=false,editE=null,editP=null,editU=null,dateSet=false,shown=100,sDirty=false,SP=[],lastWho='box';
@@ -1847,7 +1847,7 @@ function render(){
  const h=location.hash.slice(1),pid=h.startsWith('project-')?h.slice(8):null;let v=pid&&proj(pid)?'project':views.includes(h)?h:'projects';
  document.querySelectorAll('#nav a').forEach(a=>{const on=a.hash==='#'+(v==='project'?'projects':v);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  [...views,'project'].forEach(x=>$('v-'+x).hidden=!ready||x!==v);$('add').disabled=!ready;
- $('oname').textContent=S.name||'حسابات المكتب';
+ $('oname').textContent=S.name||'حسابات مكتب اعمار';
  const c=calc(),owed=sum(P,p=>Math.max(0,pc(p).left)),put=sum(Object.values(c.pb),x=>x);
  $('kp').innerHTML=ready?kpi('الموجود بالصندوق (د.ع)',c.box,c.box<0?'neg':'')+kpi('باقي على أصحاب المشاريع',owed)+kpi('ديون علينا للمحلات',sum(Object.values(c.sd),x=>Math.max(0,x)))+kpi('دافعين الشركاء من جيبهم',put):'';
  if(!ready)return;
@@ -1894,7 +1894,7 @@ $('fs').onsubmit=async ev=>{ev.preventDefault();readSP();const er=$('s-err');er.
 const T=()=>document.querySelector('input[name=t]:checked').value;
 function formUI(keep){const t=T(),ex=t==='exp',py=ex||t==='sup',pr=ex||t==='rec';$('l-where').hidden=!pr;$('l-cat').hidden=!ex;
  $('l-where').firstChild.textContent=ex?'على':'المشروع';
- setOpts($('e-where'),(ex?opt('office','المكتب'):'')+P.filter(p=>p.status!=='done'||p.id===keep||p.id===$('e-where').value).map(p=>opt(p.id,p.name)).join(''));if(keep)$('e-where').value=keep;
+ setOpts($('e-where'),opt('',ex?'اختار مشروع لو المكتب':'اختار المشروع')+(ex?opt('office','المكتب (إيجار، نثرية، كهرباء…)'):'')+P.filter(p=>p.status!=='done'||p.id===keep||p.id===$('e-where').value).map(p=>opt(p.id,'مشروع: '+p.name)).join('')+opt('new','+ مشروع جديد'));if(keep)$('e-where').value=keep;$('l-pn').hidden=!pr||$('e-where').value!=='new';
  const cs=$('e-where').value==='office'?CO:CP;setOpts($('e-cat'),cs.map(x=>opt(x,x)).join(''));
  $('e-wl').textContent=py?'منو دفع؟':t==='rec'?'منو استلم؟':'الشريك';
  setOpts($('e-who'),(pr||py?opt('box','الصندوق'):'')+S.partners.map(p=>opt(p.id,p.name)).join('')+(ex?opt('debt','بالدين من محل'):'')+(py?opt('split',ex?'أكثر من واحد، أو قسم دين':'أكثر من واحد'):''));
@@ -1907,7 +1907,7 @@ const spv=()=>{const o={};$('e-sps').querySelectorAll('input').forEach(i=>{const
 function left(){const ns=needSup();$('l-sup').hidden=!ns;$('l-supn').hidden=!ns||$('e-sup').value!=='new';const d=num($('e-amt').value)-sum(Object.values(spv()),x=>x);$('e-left').innerHTML=d?(d>0?'باقي ما موزع ':'زايد ')+m(Math.abs(d)):'التوزيع مضبوط'}
 function openE(o={},e=null){editE=e;const x=e||o;$('de-t').textContent=e?'تعديل حركة':'إضافة حركة';document.querySelector(`input[name=t][value=${x.type||'exp'}]`).checked=true;
  $('e-amt').value=x.amount?fmt(x.amount):'';$('e-note').value=x.note||'';$('e-supn').value=x.supn||'';$('e-date').value=x.date||today();dateSet=!!x.date;$('e-err').textContent='';$('e-del').hidden=!e;$('e-ok').disabled=false;
- formUI(x.where);$('e-sup').value=x.sup||(U.length?'':'new');if([...$('e-cat').options].some(q=>q.value===x.cat))$('e-cat').value=x.cat;
+ formUI(x.where);$('e-pn').value='';if(!x.where){$('e-where').value='';formUI()}$('e-sup').value=x.sup||(U.length?'':'new');if([...$('e-cat').options].some(q=>q.value===x.cat))$('e-cat').value=x.cat;
  const ks=x.pays&&Object.keys(x.pays);const w=ks?(ks.length>1?'split':ks[0]):x.who||(['exp','rec','sup'].includes(T())?lastWho:'');if([...$('e-who').options].some(q=>q.value===w))$('e-who').value=w;
  $('e-sps').querySelectorAll('input').forEach(i=>i.value=x.pays?.[i.dataset.k]?fmt(x.pays[i.dataset.k]):'');formUI();$('de').showModal();if(!e)$('e-amt').focus()}
 $('fe').addEventListener('change',e=>{if(e.target.id==='e-date')dateSet=true;formUI()});$('fe').addEventListener('input',left);
@@ -1915,13 +1915,15 @@ $('e-k').onclick=()=>{const n=num($('e-amt').value);if(n&&n<1e10)$('e-amt').valu
 $('e-eq').onclick=()=>{const n=num($('e-amt').value),c=S.partners.length,b=Math.floor(n/c);let j=0;$('e-sps').querySelectorAll('input').forEach(i=>{const p=i.dataset.k!=='box'&&i.dataset.k!=='debt';i.value=p&&n?fmt(b+(j++<n-b*c?1:0)):''});left()};
 $('fe').onsubmit=async ev=>{ev.preventDefault();const er=$('e-err'),t=T(),a=num($('e-amt').value),who=$('e-who').value;er.textContent='';
  if(!a)return er.textContent='اكتب المبلغ.',$('e-amt').focus();
- if((t==='rec')&&!$('e-where').value)return er.textContent='أضف مشروع أول، وبعدين سجّل التسديد.';
+ const w=$('e-where').value,pn=$('e-pn').value.trim();if((t==='exp'||t==='rec')&&!w)return er.textContent=t==='exp'?'اختار المصروف على يا مشروع، أو على المكتب.':'اختار المشروع.',$('e-where').focus();
+ if((t==='exp'||t==='rec')&&w==='new'&&!pn)return er.textContent='اكتب اسم المشروع الجديد.',$('e-pn').focus();
  if(dateSet&&!$('e-date').value)return er.textContent='اختار التاريخ.';
  const o={type:t,amount:a,date:dateSet?$('e-date').value:today(),note:$('e-note').value.trim(),at:editE?.at||Date.now()};
  if(t==='exp'||t==='rec')o.where=$('e-where').value;
  const ns=needSup(),sn=$('e-supn').value.trim();if(ns&&!$('e-sup').value)return er.textContent='اختار المحل.',$('e-sup').focus();if(ns&&$('e-sup').value==='new'&&!sn)return er.textContent='اكتب اسم المحل.',$('e-supn').focus();
  if(t==='exp'||t==='sup'){if(t==='exp')o.cat=$('e-cat').value;o.pays=who==='split'?spv():{[who]:a};if(sum(Object.values(o.pays),x=>x)!==a)return er.textContent='التوزيع لازم يساوي المبلغ كله.'}else o.who=who;
- const ed=editE;$('e-ok').disabled=true;try{if(ns){o.sup=$('e-sup').value;if(o.sup==='new'){const u=U.find(u=>u.name===sn);o.sup=u?.id||mint();if(!u)await db.doc('suppliers/'+o.sup).set({name:sn,phone:'',old:0,at:Date.now()})}}
+ const ed=editE;$('e-ok').disabled=true;try{if(o.where==='new'){const p=P.find(p=>p.name===pn);o.where=p?.id||mint();if(!p)await db.doc('projects/'+o.where).set({name:pn,agreed:0,client:'',phone:'',status:'open',at:Date.now()})}
+  if(ns){o.sup=$('e-sup').value;if(o.sup==='new'){const u=U.find(u=>u.name===sn);o.sup=u?.id||mint();if(!u)await db.doc('suppliers/'+o.sup).set({name:sn,phone:'',old:0,at:Date.now()})}}
   await db.doc('entries/'+(ed?.id||mint())).set(o);if(t==='exp'&&who!=='debt'&&who!=='split')lastWho=who;$('de').close();
   toast(calc().box<0?'انحفظت. الصندوق صار بالسالب، تأكد منو دفع.':'انحفظت الحركة')}catch(x){er.textContent=errT(x)}$('e-ok').disabled=false};
 $('e-del').onclick=async()=>{const{id,...o}=editE;try{await db.doc('entries/'+id).delete();$('de').close();toast('انحذفت الحركة',()=>db.doc('entries/'+id).set(o))}catch(x){$('e-err').textContent=errT(x)}};
